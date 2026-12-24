@@ -1,0 +1,36 @@
+import React,{useState,useEffect,useCallback} from "react";
+import {FiAlertCircle,FiCheckCircle,FiAlertTriangle,FiSearch,FiRefreshCw,FiChevronLeft,FiChevronRight,FiX,FiInfo} from "react-icons/fi";
+import {Dialog,Field,Loading,Empty,Notice,Status,money,Details} from "../customerUI/CustomerUI";
+import api from "../utils/axiosInstance";
+export {Dialog,Field,Loading,Empty,Notice,Status,money,Details,api};
+export const errText=(e,fallback)=>e.response?.data?.message||fallback;
+export const studentFields=[["Mobile number","mobile","tel"],["Full name","name"],["Father name","fatherName"],["Mother name","motherName"],["Email address","email","email"],["Permanent address","address"],["College name","college"],["Aadhaar number","aadhaar"]];
+export const employeeFields=studentFields.filter(f=>f[1]!=="college");
+export const blank=fields=>Object.fromEntries(fields.map(([,key])=>[key,""]));
+export function Section({title,desc,children,action}){return <div className="hqm-section"><div className="hqm-section-heading"><div><h1>{title}</h1><p>{desc}</p></div>{action}</div>{children}</div>}
+export function Panel({title,desc,icon:Icon,action,children,className=""}){return <section className={"hqm-panel "+className}>{title&&<div className="hqm-panel-head"><div className="hqc-panel-title">{Icon&&<span className="hqc-icon"><Icon/></span>}<div><h2>{title}</h2>{desc&&<p>{desc}</p>}</div></div>{action}</div>}{children}</section>}
+export function Button({children,variant="primary",type="button",...props}){return <button type={type} className={variant==="primary"?"hqc-button":variant==="danger"?"hqm-danger":"hqc-outline"} {...props}>{children}</button>}
+export function Message({message,onClose}){if(!message)return null;const {kind,text}=message;const Icon=kind==="success"?FiCheckCircle:kind==="info"?FiInfo:FiAlertCircle;return <Dialog title={kind==="success"?"Completed":kind==="info"?"Information":"Action needs attention"} onClose={onClose}><div className={"hqm-result hqm-result-"+kind}><span><Icon/></span><p role={kind==="error"?"alert":"status"}>{text}</p></div><div className="hqc-form-actions"><Button onClick={onClose}>OK</Button></div></Dialog>}
+export function Confirm({title,description,button="Delete",onClose,onConfirm,busy=false,danger=true}){return <Dialog title={title} onClose={()=>!busy&&onClose()}><div className={"hqm-confirm "+(danger?"hqm-result-error":"hqm-result-info")}><span><FiAlertTriangle/></span><p>{description}</p></div><div className="hqc-form-actions"><Button variant="secondary" disabled={busy} onClick={onClose}>Cancel</Button><Button variant={danger?"danger":"primary"} disabled={busy} onClick={onConfirm}>{busy?"Please wait…":button}</Button></div></Dialog>}
+export function useMessage(){const [message,setMessage]=useState(null);const notify=(text,kind="error")=>setMessage({text,kind});return {message,notify,close:()=>setMessage(null)}}
+export function FormFields({fields,values,setValues,required=[],disabled=false}){return fields.map(([label,name,type="text"])=> <Field key={name} label={label} name={name} type={name==="address"?"textarea":type} rows={name==="address"?3:undefined} full={name==="address"} value={values[name]??""} required={required.includes(name)} disabled={disabled} onChange={e=>setValues(prev=>({...prev,[name]:e.target.value}))}/>)}
+export function SearchForm({label="Mobile number",value,onChange,onSubmit,busy,placeholder="Enter mobile number"}){return <form className="hqm-search-form" onSubmit={e=>{e.preventDefault();onSubmit();}}><Field label={label} name="lookup" value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} required/><Button type="submit" disabled={busy}><FiSearch/> {busy?"Searching…":"Search"}</Button></form>}
+export function useRecords(path,select){const [records,setRecords]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");const [revision,setRevision]=useState(0);
+ useEffect(()=>{let active=true;setLoading(true);setError("");api.get(path).then(r=>{if(active)setRecords(select(r.data));}).catch(e=>{if(active)setError(errText(e,"Unable to load records."));}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[path,select,revision]);
+ return {records,loading,error,reload:()=>setRevision(v=>v+1)}}
+export const arrayData=data=>Array.isArray(data)?data:[];
+export const studentsData=data=>Array.isArray(data?.students)?data.students:[];
+export const workingData=data=>arrayData(data).filter(e=>e.workingStatus==="working");
+export function RecordTable({records=[],columns,loading,error,reload,title="Records",empty="No records to display.",rowKey="_id",searchable=true,actions}){
+ const [search,setSearch]=useState(""),[page,setPage]=useState(1);const term=search.trim().toLowerCase();
+ const matches=records.filter(r=>!term||columns.some(c=>String(r[c.key]??"").toLowerCase().includes(term)));
+ const pages=Math.max(1,Math.ceil(matches.length/8)),current=Math.min(page,pages);
+ return <Panel title={title} desc={loading?"Loading records…":error?"Unable to load records":records.length+" records"} action={reload&&<Button variant="secondary" onClick={reload} disabled={loading}><FiRefreshCw/> Refresh</Button>}>
+ {searchable&&<div className="hqm-table-tools"><div className="hqm-search"><FiSearch/><input aria-label={"Search "+title.toLowerCase()} placeholder="Search records…" value={search} onChange={e=>{setSearch(e.target.value);setPage(1)}}/>{search&&<button type="button" aria-label="Clear search" onClick={()=>{setSearch("");setPage(1)}}><FiX/></button>}</div><small>{matches.length} results</small></div>}
+ {loading?<Loading/>:error?<Notice message={error}/>:matches.length===0?<Empty title={term?"No matching records":empty} text={term?"Try a different search term.":"Records will appear here when they are available."}/>:<>
+ <div className="hqc-table-wrap"><table className="hqc-table hqm-table"><thead><tr>{columns.map(c=><th key={c.key} scope="col">{c.label}</th>)}{actions&&<th scope="col">Actions</th>}</tr></thead><tbody>{matches.slice((current-1)*8,current*8).map((r,i)=><tr key={r[rowKey]??i}>{columns.map(c=><td key={c.key}>{c.render?c.render(r[c.key],r):String(r[c.key]??"—")}</td>)}{actions&&<td>{actions(r)}</td>}</tr>)}</tbody></table></div>
+ <div className="hqm-pagination"><span>Showing {(current-1)*8+1}–{Math.min(current*8,matches.length)} of {matches.length}</span><div><Button variant="secondary" aria-label="Previous page" disabled={current===1} onClick={()=>setPage(current-1)}><FiChevronLeft/></Button><span>{current} / {pages}</span><Button variant="secondary" aria-label="Next page" disabled={current===pages} onClick={()=>setPage(current+1)}><FiChevronRight/></Button></div></div></>}
+ </Panel>
+}
+export function useBusy(){const [busy,setBusy]=useState(false);const run=useCallback(async fn=>{setBusy(true);try{return await fn()}finally{setBusy(false)}},[]);return {busy,run}}
+export function Designation({value,onChange,required=false}){return <Field label="Designation" name="designation" value={value} onChange={onChange} required={required}><select><option value="">Select designation</option><option value="warden">Warden</option><option value="cook">Cook</option><option value="watchman">Watchman</option><option value="cleaner">Cleaner</option></select></Field>}

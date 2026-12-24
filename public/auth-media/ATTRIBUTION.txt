@@ -1,0 +1,15 @@
+HostelIQ authentication design — illustrative architectural renders
+Both images are 3D renders from Unsplash, downloaded into this project. They are
+illustrative design assets, not photos of hostels listed in the system.
+
+room-render.jpg
+Creator: Poojan Thanekar (poojanclicks)
+Title: A stylish bedroom with modern design and comfort.
+Source: https://unsplash.com/photos/a-stylish-bedroom-with-modern-design-and-comfort-ObS1dQ4i5Os
+
+living-space.jpg
+Creator: A.Rahmat MN
+Title: Isometric view of a modern loft apartment interior
+Source: https://unsplash.com/photos/isometric-view-of-a-modern-loft-apartment-interior-ZHePrNeyq0w
+
+License: Unsplash License (https://unsplash.com/license).

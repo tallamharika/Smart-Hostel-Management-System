@@ -1,0 +1,263 @@
+/* Auth-only theme: scoped styles, including the viewport background on auth routes. */
+html:has(.hiq-auth), body:has(.hiq-auth) {
+  height: auto;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  background: #080d18;
+}
+.hiq-auth {
+  --hiq-bg: #070b14;
+  --hiq-card: #0c1525;
+  --hiq-muted: #98aac4;
+  --hiq-fg: #f0f5ff;
+  --hiq-line: #2b3d58;
+  --hiq-blue: #77b8ff;
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  color: var(--hiq-fg);
+  background: var(--hiq-bg);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color-scheme: dark;
+}
+.hiq-auth *, .hiq-auth *::before, .hiq-auth *::after { box-sizing: border-box; }
+.hiq-auth h1, .hiq-auth h2, .hiq-auth p { margin: 0; }
+.hiq-auth a { color: inherit; text-decoration: none; }
+.hiq-auth input, .hiq-auth textarea, .hiq-auth button { font: inherit; }
+.hiq-auth button { cursor: pointer; }
+.hiq-auth button:disabled { cursor: not-allowed; }
+.hiq-auth a:focus-visible, .hiq-auth button:focus-visible {
+  outline: 2px solid #9acaff; outline-offset: 4px;
+}
+.hiq-auth svg { flex-shrink: 0; }
+.hiq-auth-visual {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100svh;
+  min-height: 580px;
+  isolation: isolate;
+  overflow: hidden;
+  border-right: 1px solid #4378bb55;
+  background: #0a1425;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(30px, 4vw, 61px);
+}
+.hiq-auth-art, .hiq-auth-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hiq-auth-art { overflow: hidden; }
+.hiq-auth-art img {
+  width: 100%; height: 100%; display: block; object-fit: cover; object-position: 53% center;
+  animation: hiq-photo-drift 21s ease-in-out infinite alternate;
+}
+.hiq-auth-shade {
+  background:
+    linear-gradient(180deg, #030a19d9 0%, #07152822 30%, #09182c18 46%, #020813d9 76%, #030711 100%),
+    linear-gradient(135deg, #0c254c50, #00132622 50%, #17448d26);
+}
+.hiq-auth-register .hiq-auth-visual {
+  background: radial-gradient(ellipse at 48% 40%, #234a7c 0%, #101f38 39%, #07101f 71%, #050a13 100%);
+}
+.hiq-auth-register .hiq-auth-art {
+  position: relative;
+  inset: auto;
+  order: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-block: clamp(22px, 3.2vh, 34px);
+  z-index: 0;
+  border: 1px solid #8cccff66;
+  border-radius: 23px;
+  box-shadow: 0 0 60px #367be43c, 0 30px 70px #0008;
+}
+.hiq-auth-register .hiq-auth-visual-header { order: 1; flex-shrink: 0; }
+.hiq-auth-register .hiq-auth-visual-content { order: 3; flex-shrink: 0; }
+.hiq-auth-register .hiq-auth-art img { object-fit: cover; object-position: center; animation-duration: 25s; }
+.hiq-auth-register .hiq-auth-shade {
+  background: linear-gradient(180deg,#07102370,transparent 21%,transparent 62%,#05091150 80%,#03071180 100%);
+}
+.hiq-auth-visual-header, .hiq-auth-visual-content { position: relative; z-index: 1; }
+.hiq-auth-brand { display: inline-flex; align-items: center; gap: 12px; font-size: 24px; line-height: 1; letter-spacing: -.05em; font-weight: 750; }
+.hiq-auth-logo {
+  display: grid; place-items: center; width: 45px; height: 45px; border-radius: 13px;
+  color: #f5faff; font-size: 20px;
+  background: linear-gradient(145deg,#4f98ff,#2556c6);
+  border: 1px solid #88b9ff85; box-shadow: 0 0 30px #267fff55;
+}
+.hiq-auth-blue { color: #78baff; }
+.hiq-auth-brand small { display: block; color: #b7c7df; font-size: 8px; letter-spacing: 1.55px; font-weight: 650; margin-top: 7px; }
+.hiq-auth-visual-content { max-width: 560px; padding-bottom: 4px; }
+.hiq-auth-visual-content h2 { color: #fff; font-size: clamp(38px,4.1vw,65px); line-height: 1.02; letter-spacing: -.052em; font-weight: 750; text-shadow: 0 3px 22px #0005; }
+.hiq-auth-visual-content h2 span {
+  color: #95d4ff;
+  background: linear-gradient(115deg,#91bfff,#b3eaff);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hiq-auth-visual-content p { color: #c2d0e4; font-size: clamp(14px,1.15vw,17px); line-height: 1.6; margin-top: 20px; max-width: 480px; }
+.hiq-auth-panel {
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 100% 0%,#142a4a63,transparent 46%),
+    radial-gradient(ellipse at 0% 95%,#122b5466,transparent 42%),
+    #080d18;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px,3vw,44px) clamp(24px,4.2vw,68px);
+}
+.hiq-auth-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+.hiq-auth-back { display: inline-flex; align-items: center; gap: 8px; color: #a6b7d0 !important; font-size: 13px; font-weight: 600; }
+.hiq-auth-back:hover { color: #fff !important; }
+.hiq-auth-panel-switch { color: #97abc5; font-size: 12px; }
+.hiq-auth-panel-switch a, .hiq-auth-form-footer a { color: #86c4ff; font-weight: 650; margin-left: 4px; }
+.hiq-auth-panel-switch a:hover, .hiq-auth-form-footer a:hover { text-decoration: underline; color: #c5e7ff; }
+.hiq-auth-panel-body {
+  display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: center;
+  min-width: 0; padding-block: 32px;
+}
+.hiq-auth-form-width { width: min(100%, 450px); animation: hiq-form-enter .44s ease both; }
+.hiq-auth-form-width.hiq-management-form { width: min(100%, 590px); }
+.hiq-form-heading h1 { color: var(--hiq-fg); font-size: clamp(31px, 3.2vw, 45px); font-weight: 750; line-height: 1.13; letter-spacing: -.048em; }
+.hiq-form-heading p { margin-top: 12px; color: var(--hiq-muted); font-size: 14px; line-height: 1.6; }
+.hiq-role { margin: 27px 0 23px; }
+.hiq-role-label, .hiq-auth .hiq-field label { display: block; font-size: 12px; font-weight: 650; color: #d0def3; margin: 0 0 8px; letter-spacing: .01em; }
+.hiq-role-options {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 5px;
+  border: 1px solid #2a3e5b; background: #090f1d; border-radius: 12px;
+}
+.hiq-role-options button {
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  min-height: 43px; padding: 9px 7px; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: #98aac7; font-size: 12px; line-height: 1.25; font-weight: 650;
+  transition: background .2s, color .2s, border .2s;
+}
+.hiq-role-options button svg { font-size: 16px; }
+.hiq-role-options button:hover:not(:disabled) { color: #dceaff; background: #142236; }
+.hiq-role-options button.hiq-is-selected { color: #e9f4ff; background: linear-gradient(140deg,#1d4479,#152c4f); border-color: #4f8ed8; box-shadow: 0 0 13px #367cf522; }
+.hiq-role-options button:disabled { opacity: .75; }
+.hiq-credential-form, .hiq-register-stack { display: grid; gap: 17px; }
+.hiq-register-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 15px; }
+.hiq-span-all { grid-column: 1 / -1; }
+.hiq-field { min-width: 0; }
+.hiq-optional { color: #99aac3; font-size: 11px; font-weight: 400; }
+.hiq-input-wrap {
+  display: flex; align-items: center; gap: 11px;
+  min-height: 52px; padding: 0 13px; min-width: 0;
+  border: 1px solid var(--hiq-line); border-radius: 10px;
+  background: #101a2c; color: #dfeaff; transition: border-color .18s, box-shadow .18s;
+}
+.hiq-input-wrap:focus-within { border-color: #77b5ff; box-shadow: 0 0 0 3px #448af223, 0 0 18px #448af216; }
+.hiq-input-icon { color: #83a8dd; width: 17px; height: 17px; }
+.hiq-auth .hiq-input-wrap input, .hiq-auth .hiq-input-wrap textarea {
+  display: block; min-width: 0; width: 100%; border: 0; border-radius: 0;
+  outline: none; box-shadow: none; color: #eaf2ff;
+  background: transparent; padding: 13px 0; margin: 0;
+  font-size: 14px; font-weight: 400;
+}
+.hiq-auth .hiq-input-wrap input::placeholder, .hiq-auth .hiq-input-wrap textarea::placeholder { color: #8295b3; opacity: 1; }
+.hiq-auth .hiq-input-wrap input:disabled, .hiq-auth .hiq-input-wrap textarea:disabled { opacity: .7; }
+.hiq-auth .hiq-input-wrap input:-webkit-autofill {
+  -webkit-text-fill-color: #eaf2ff;
+  -webkit-box-shadow: 0 0 0 50px #101a2c inset;
+  caret-color: #eaf2ff;
+}
+.hiq-auth .hiq-input-wrap textarea { resize: vertical; min-height: 60px; }
+.hiq-input-multiline { align-items: flex-start; }
+.hiq-input-multiline .hiq-input-icon { margin-top: 14px; }
+.hiq-input-file { gap: 7px; padding: 0 9px; }
+.hiq-auth .hiq-input-file input { font-size: 11px; padding: 7px 0; }
+.hiq-auth .hiq-input-file input::file-selector-button {
+  font: inherit; font-weight: 650; border: 1px solid #41628d; border-radius: 6px;
+  background: #1b3255; color: #cde3ff; padding: 7px 8px; margin-right: 6px; cursor: pointer;
+}
+.hiq-auth .hiq-upload-selection { font-size: 11px; line-height: 1.45; color: #a6c5ee; margin-top: -6px; overflow-wrap: anywhere; }
+.hiq-password-toggle {
+  background: transparent; color: #a4b7d5; width: 32px; height: 35px; flex-shrink: 0;
+  border: none; border-radius: 6px; display: grid; place-items: center; padding: 0; font-size: 17px;
+}
+.hiq-password-toggle:hover { color: #e6f2ff; background: #21314c; }
+.hiq-auth-submit {
+  border: 1px solid #78adff7c; background: linear-gradient(120deg,#448bff,#2b5bd4);
+  min-height: 53px; width: 100%; border-radius: 10px; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 14px; font-weight: 700; padding: 12px 14px; margin-top: 2px;
+  box-shadow: 0 8px 28px #2162e43f, inset 0 1px 0 #ffffff24;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.hiq-auth-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 35px #286ceb70; }
+.hiq-auth-submit:disabled { opacity: .75; }
+.hiq-auth-submit svg { width: 16px; height: 16px; }
+.hiq-auth-submit .hiq-submit-lock { width: 14px; height: 14px; }
+.hiq-submit-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #ffffff6b; border-top-color: #fff; animation: hiq-spin .7s linear infinite; }
+.hiq-auth-notice { display: flex; align-items: flex-start; gap: 9px; padding: 12px 14px; border-radius: 9px; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.hiq-auth-notice svg { margin-top: 2px; font-size: 16px; }
+.hiq-notice-error { color: #ffc2c8; border: 1px solid #914856; background: #411d2a; }
+.hiq-notice-success { color: #a8e7cc; border: 1px solid #357860; background: #12372f; }
+.hiq-auth-form-footer { color: #9caec9; text-align: center; margin-top: 25px; font-size: 13px; line-height: 1.7; }
+.hiq-management-form .hiq-form-heading h1 { font-size: clamp(30px,3vw,40px); }
+.hiq-management-form .hiq-role { margin: 21px 0 19px; }
+.hiq-management-form .hiq-input-wrap { min-height: 48px; }
+.hiq-management-form .hiq-input-wrap input { padding-block: 11px; }
+.hiq-management-form .hiq-input-wrap textarea { padding-block: 10px; }
+.hiq-management-form .hiq-input-wrap input[type="file"] { padding-block: 6px; }
+.hiq-management-form .hiq-auth-form-footer { margin-top: 18px; }
+@keyframes hiq-photo-drift { from { transform: scale(1); } to { transform: scale(1.065); } }
+@keyframes hiq-form-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hiq-spin { to { transform: rotate(360deg); } }
+@media (max-height: 790px) and (min-width: 801px) {
+  .hiq-auth-panel { padding-block: 22px; }
+  .hiq-auth-panel-body { padding-block: 24px; }
+  .hiq-auth-visual { min-height: 580px; padding-block: 32px; }
+  .hiq-auth-register .hiq-auth-art { margin-block: 20px; }
+  .hiq-auth-register .hiq-auth-visual-content h2 { font-size: clamp(34px,3.7vw,53px); }
+  .hiq-auth-register .hiq-auth-visual-content p { margin-top: 12px; }
+  .hiq-management-form .hiq-role { margin: 17px 0 15px; }
+  .hiq-management-form .hiq-register-grid { gap: 10px 12px; }
+}
+@media (max-width: 1050px) and (min-width: 801px) {
+  .hiq-auth { grid-template-columns: minmax(0,46fr) minmax(0,54fr); }
+  .hiq-auth-panel { padding-inline: 26px; }
+  .hiq-auth-visual { padding-inline: 28px; }
+}
+@media (max-width: 800px) {
+  .hiq-auth { grid-template-columns: 1fr; }
+  .hiq-auth-visual {
+    position: relative; align-self: auto;
+    height: 285px; min-height: 0;
+    border-right: none; border-bottom: 1px solid #4378bb55;
+    padding: 22px 26px;
+  }
+  .hiq-auth-brand { font-size: 21px; }
+  .hiq-auth-logo { width: 36px; height: 36px; border-radius: 10px; font-size: 16px; }
+  .hiq-auth-brand small { font-size: 7px; letter-spacing: 1px; }
+  .hiq-auth-art img { object-position: center 50%; }
+  .hiq-auth-register .hiq-auth-art { position: absolute; inset: 0; order: initial; margin: 0; z-index: -1; border: none; border-radius: 0; }
+  .hiq-auth-register .hiq-auth-art img { object-position: center 52%; }
+  .hiq-auth-register .hiq-auth-shade { background: linear-gradient(180deg,#071023b5 0%,#07102335 18%,#0610209c 46%,#040914ef 100%); }
+  .hiq-auth-visual-content h2 { font-size: clamp(31px,6vw,42px); line-height: 1.08; }
+  .hiq-auth-visual-content p { margin-top: 9px; font-size: 13px; max-width: 480px; }
+  .hiq-auth-panel { min-height: 0; padding: 22px 25px 34px; }
+  .hiq-auth-panel-body { padding: 30px 0 10px; }
+  .hiq-auth-panel-top { width: min(100%,590px); margin-inline: auto; }
+}
+@media (max-width: 455px) {
+  .hiq-auth-visual { height: 255px; padding: 18px 20px; }
+  .hiq-auth-visual-content p { font-size: 12px; }
+  .hiq-auth-panel { padding-inline: 18px; }
+  .hiq-auth-panel-top { gap: 8px; }
+  .hiq-auth-panel-switch { font-size: 11px; }
+  .hiq-register-grid { grid-template-columns: 1fr; }
+  .hiq-role-options button { font-size: 11px; gap: 5px; }
+  .hiq-role-options button svg { width: 14px; height: 14px; }
+  .hiq-auth-form-footer { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hiq-auth *, .hiq-auth *::before, .hiq-auth *::after { animation: none !important; transition: none !important; }
+}

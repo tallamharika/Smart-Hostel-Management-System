@@ -1,0 +1,7 @@
+Customer UI media
+All three photos below were downloaded from Unsplash for use in this project, under the Unsplash License (https://unsplash.com/license).
+- dormitory.jpg: Zoshua Colah, https://unsplash.com/photos/a-room-filled-with-lots-of-bunk-beds-next-to-a-window-TzMGehZmocI
+- room.jpg: Jonathan Borba, https://unsplash.com/photos/well-lit-room-wD3dur3v9aE
+- bunks.jpg: Nicate Lee, https://unsplash.com/photos/brown-wooden-bunk-beds-kT-ZyaiwBe0
+- customer-motion.mp4: locally produced 12-second silent photo-motion montage of the three above.
+Photos are illustrative and do not identify the registered hostel listings.

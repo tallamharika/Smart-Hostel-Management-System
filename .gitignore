@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+build/
+dist/
+coverage/
+*.log
+*.zip
+
+__pycache__/
+.venv/
+*.pkl
+*.joblib
+src_backup_before_auth_design/
+hostel-backend/uploads/
